@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>单摆物理模型</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #f5f5f5;
+            padding-top: 50px;
+            font-family: Arial, sans-serif;
+        }
+        .model-container {
+            width: 800px;
+            height: 500px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .pendulum {
+            position: absolute;
+顶部：50px；
+左：400px；
+变换原点：上中心；
+        }
+.摆弦{
+宽度：2px；
+高度：200px；
+背景色：#333；
+页边距：0自动；
+        }
+.摆锤{
+宽度：30px；
+高度：30px；
+背景色：#2196F3；
+边界半径：50%；
+页边距：0自动；
+位置：相对；
+顶部：-15px；
+        }
+.params{
+margin-top:30px；
+显示：柔性；
+间隙：20px；
+字体大小：16px；
+        }
+.param-item{
+显示：柔性；
+对齐项：居中；
+间隙：8px；
+        }
+.param-label{
+字体粗细：粗体；
+颜色：#333；
+        }
+</风格>
+</头>
+<身体>
+<H1>单摆物理模型演示</H1>
+<div 班级="模型-容器">
+<div 班级="钟摆"身份标识身份标识="钟摆">"钟摆">
+<div班级="钟摆-弦"></div>div 班级="钟摆-弦"></div>
+<div班级="钟摆-鲍勃"></div>div 班级="钟摆-鲍勃"></div>
+</div>div>
+</div>div>
+<div班级="params">div 班级="params">
+<div班级="参数项">div 班级="参数项">
+摆长：摆长：<跨度班级="param-label"></跨度>跨度 班级="param-label"></跨度>
+<跨度 身份标识="长度">200PX</跨度>跨度 身份标识="长度">200PX</跨度>
+</div>div>div>div>div>div>div>div>
+<div班级="参数项">div>班级="参数项">div班级="参数项">div>班级="参数项">div班级="参数项">div>班级="参数项">div班级="参数项">div>班级="参数项">
+<跨度班级="param-label">摆动角度：</跨度>跨度>班级="param-label">摆动角度：</跨度>跨度班级="param-label">摆动角度：</跨度>跨度>班级="param-label">摆动角度：</跨度>跨度>跨度班级="param-label">摆动角度：</跨度>跨度>班级="param-label">摆动角度：</跨度>跨度班级="param-label">摆动角度：</跨度>跨度>班级="param-label">摆动角度：</跨度>
+<
+</
+<
+<
+<跨度身份标识="句号">~2.8s</跨度>跨度身份标识="句号">~2.8s</跨度>
+</div>div>
+</div>div>
+
+<脚本>脚本>
+//获取DOM元素
+常数摆锤=文件.getElementById(“摆锤”)；document.getElementById(“摆锤”)；
+Const lengthDisplay=文件.getElementById('长度')；lengthDisplay=document.getElementById('length')；
+Const角度显示=文件.getElementById('角度')；angleDisplay=document.getElementById('angle')；
+Const periodDisplay=文件。getElementById('period')；periodDisplay=文档。getElementById('period')；
+
+// 物理参数（可调整）
+使摆锤长度=200；//摆长(px)
+设maxAngle=30；//最大摆动角度(°)
+使重力=9.8；//重力加速度(m/s 2，此处用于周期计算)
+
+//计算周期（单摆周期公式：T=2π√(L/g)，L单位换算为米）
+Const calculatePeriod=()=>{
+常数L=摆长/100；//转换为米
+返回2*Math.PI*Math.sqrt(L/重力)；
+};
+Const period=calculatePeriod()；
+periodDisplay。textContent='~${period。toFixed(1)}s'；
+
+// 摆动动画逻辑（基于正弦函数模拟简谐运动）
+设时间=0；
+常量动画=()=>{
+时间+=0.02；//时间步长，控制摆动速度
+//角度随时间变化：sin(时间)控制方向，maxAngle控制幅度
+Const currentAngle=maxAngle*Math。sin(时间*(2*Math.Pi/周期))；
+// 应用旋转角度
+sumpt.style.transform='旋转(${currentAngle}度)'；
+// 更新角度显示
+角度显示。textContent='${数学ABS(电流角).toFixed(1)}°'；
+            
+requestAnimationFrame(animate)；
+};
+
+// 初始化并启动动画
+lengthDisplay。textContent='${squenderLength}px'；
+使有生气()；
+</脚本>脚本>
+</身体>身体>
+</超文本标记语言>超文本标记语言>
